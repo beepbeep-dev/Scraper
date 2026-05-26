@@ -1,18 +1,23 @@
-# Universal Keyword Research Scraper (Safe)
+# Universal Public Web Scraper
 
-This project provides a **tabbed web app** for keyword-based public web research.
+A tabbed Streamlit app for scraping **public web pages** for any keyword or regex pattern.
 
-> ⚠️ Safety/ethics: This tool is intentionally designed **not** to collect secrets (API keys), private account data, or access-restricted communities (private Discord/Telegram groups). It only works with publicly accessible pages you are authorized to access.
+> This app is intentionally for authorized, public-data workflows only.
 
-## Features
+## What it can scrape
 
-- Tabbed interface for different scraping workflows:
-  - **Websites**: crawl a list of sites for keyword matches.
-  - **Google Search**: fetch top Google Custom Search results for a keyword.
-  - **Public Communities**: scan public invite/listing pages you provide.
-- Keyword-based extraction with snippets and match counts.
-- Built-in AI summary (optional) for result synthesis.
-- Export results to CSV.
+- Any public website URLs you provide
+- Google Custom Search results (optional, API-powered)
+- Public community listing/invite pages
+- Same-domain crawl from a start URL (up to configurable page limit)
+
+## Capabilities
+
+- Keyword or regex matching
+- Match count + snippet extraction
+- Separate tabs for each scraping mode
+- AI summary of findings (optional)
+- CSV export
 
 ## Quickstart
 
@@ -25,18 +30,17 @@ streamlit run app.py
 
 ## Environment variables
 
-Create `.env` (optional):
-
 ```bash
 OPENAI_API_KEY=...
 GOOGLE_API_KEY=...
 GOOGLE_CSE_ID=...
 ```
 
-- `GOOGLE_API_KEY` + `GOOGLE_CSE_ID` enable Google-powered tab.
-- `OPENAI_API_KEY` enables AI summarization.
+- `GOOGLE_API_KEY` + `GOOGLE_CSE_ID`: enables Google-powered tab.
+- `OPENAI_API_KEY`: enables in-app AI summary.
 
-## Notes
+## Important limits
 
-- Respect each site’s Terms of Service and robots.txt.
-- Rate limits are conservative by default.
+- Respect site Terms of Service and robots.txt.
+- Do not use it for unauthorized/private/restricted access scraping.
+- Includes conservative request pacing and per-run page limits.
